@@ -1,0 +1,1639 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>آزمون علوم سوم - فصل آب</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Vazirmatn', 'Tahoma', sans-serif;
+      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #60a5fa 100%);
+      width: 100%;
+      height: 100%;
+      overflow-x: hidden;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    .quiz-container {
+      width: 100%;
+      min-height: 100%;
+      padding: 1.5rem 1rem;
+      position: relative;
+    }
+
+    .water-drops {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .drop {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      animation: fall 10s infinite;
+    }
+
+    .drop:nth-child(1) { left: 10%; animation-delay: 0s; }
+    .drop:nth-child(2) { left: 30%; animation-delay: 2s; }
+    .drop:nth-child(3) { left: 50%; animation-delay: 4s; }
+    .drop:nth-child(4) { left: 70%; animation-delay: 6s; }
+    .drop:nth-child(5) { left: 90%; animation-delay: 8s; }
+
+    @keyframes fall {
+      0% { top: -10%; opacity: 1; }
+      100% { top: 110%; opacity: 0; }
+    }
+
+    .clouds {
+      position: absolute;
+      top: 20px;
+      left: 0;
+      width: 100%;
+      height: 80px;
+      pointer-events: none;
+      display: none;
+    }
+
+    .cloud {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 100px;
+      width: 100px;
+      height: 35px;
+    }
+
+    .cloud::before,
+    .cloud::after {
+      content: '';
+      position: absolute;
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 50%;
+    }
+
+    .cloud::before {
+      width: 40px;
+      height: 40px;
+      top: -20px;
+      left: 10px;
+    }
+
+    .cloud::after {
+      width: 50px;
+      height: 50px;
+      top: -25px;
+      right: 15px;
+    }
+
+    .cloud:nth-child(1) { left: 5%; top: 10%; }
+    .cloud:nth-child(2) { right: 5%; top: 20%; }
+
+    .waves {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 60px;
+      pointer-events: none;
+      display: none;
+    }
+
+    .wave {
+      position: absolute;
+      bottom: 0;
+      width: 200%;
+      height: 100%;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M0,50 Q300,10 600,50 T1200,50 L1200,120 L0,120 Z" fill="rgba(255,255,255,0.2)"/></svg>') repeat-x;
+      animation: wave 20s linear infinite;
+    }
+
+    .wave:nth-child(2) {
+      bottom: 10px;
+      opacity: 0.5;
+      animation: wave 15s linear infinite reverse;
+    }
+
+    @keyframes wave {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .slide {
+      display: none;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      max-width: 800px;
+      margin: 0 auto;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+      position: relative;
+      z-index: 10;
+      animation: slideIn 0.4s ease-out;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-10px); }
+      75% { transform: translateX(10px); }
+    }
+
+    .title-slide {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+    }
+
+    .title-slide h1 {
+      font-size: 1.8rem;
+      color: #1e3a8a;
+      margin-bottom: 0.8rem;
+      font-weight: bold;
+      line-height: 1.4;
+    }
+
+    .title-slide h2 {
+      font-size: 1.2rem;
+      color: #3b82f6;
+      margin-bottom: 1.5rem;
+      font-weight: normal;
+      line-height: 1.5;
+    }
+
+    .water-drop-icon {
+      width: 80px;
+      height: 80px;
+      margin: 1.5rem auto;
+    }
+
+    .teacher-info {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 2px solid #e0f2fe;
+      text-align: right;
+      color: #475569;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .teacher-info strong {
+      color: #1e3a8a;
+    }
+
+    .emoji-row {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      font-size: 2rem;
+      margin: 1.5rem 0;
+    }
+
+    .instructions-slide {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+    }
+
+    .icon-row {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      font-size: 3rem;
+      margin: 2rem 0;
+    }
+
+    .instructions-text {
+      font-size: 1.3rem;
+      color: #1e3a8a;
+      line-height: 1.8;
+      background: linear-gradient(135deg, #e0f2fe 0%, #bfdbfe 100%);
+      padding: 1.5rem;
+      border-radius: 14px;
+      margin: 1.5rem 0;
+      font-weight: 500;
+    }
+
+    .question-number {
+      display: inline-block;
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      color: white;
+      padding: 0.4rem 1.2rem;
+      border-radius: 18px;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      font-weight: bold;
+    }
+
+    .question-text {
+      font-size: 1.2rem;
+      color: #1e3a8a;
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+      font-weight: 500;
+    }
+
+    .options {
+      display: grid;
+      gap: 0.8rem;
+      margin: 1.5rem 0;
+    }
+
+    .option {
+      background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+      border: 3px solid transparent;
+      padding: 1rem 1.2rem;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 1.05rem;
+      color: #1e3a8a;
+      text-align: right;
+      font-weight: 500;
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+    }
+
+    .option:hover:not(.correct):not(.incorrect) {
+      background: linear-gradient(135deg, #bfdbfe 0%, #93c5fd 100%);
+      transform: translateX(-3px);
+      box-shadow: 0 3px 10px rgba(59, 130, 246, 0.3);
+    }
+
+    .option.selected {
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      color: white;
+      border-color: #1e40af;
+      transform: translateX(-3px);
+    }
+
+    .option.correct {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: white;
+      border-color: #047857;
+    }
+
+    .option.incorrect {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      color: white;
+      border-color: #b91c1c;
+      animation: shake 0.5s;
+    }
+
+    .drag-drop-container {
+      margin: 1.5rem 0;
+    }
+
+    .drag-options {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .drag-item {
+      background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+      border: 3px solid #3b82f6;
+      padding: 0.8rem 1.5rem;
+      border-radius: 12px;
+      cursor: grab;
+      font-size: 1.1rem;
+      color: #1e3a8a;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      touch-action: none;
+    }
+
+    .drag-item:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    }
+
+    .drag-item.dragging {
+      opacity: 0.5;
+      cursor: grabbing;
+    }
+
+    .drag-item.used {
+      opacity: 0.3;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    .drop-sentence {
+      background: linear-gradient(135deg, #e0f2fe 0%, #bfdbfe 100%);
+      padding: 1.5rem;
+      border-radius: 14px;
+      font-size: 1.3rem;
+      color: #1e3a8a;
+      line-height: 2;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .drop-zone {
+      display: inline-block;
+      min-width: 140px;
+      min-height: 45px;
+      border: 3px dashed #3b82f6;
+      border-radius: 10px;
+      background: white;
+      padding: 0.4rem 1rem;
+      margin: 0 0.5rem;
+      vertical-align: middle;
+      transition: all 0.3s ease;
+    }
+
+    .drop-zone.drag-over {
+      background: #dbeafe;
+      border-color: #2563eb;
+      transform: scale(1.05);
+    }
+
+    .drop-zone.filled {
+      background: #d1fae5;
+      border-color: #10b981;
+      border-style: solid;
+    }
+
+    .drop-zone.incorrect {
+      background: #fee2e2;
+      border-color: #ef4444;
+      border-style: solid;
+      animation: shake 0.5s;
+    }
+
+    .drop-zone .placeholder {
+      color: #94a3b8;
+      font-style: italic;
+    }
+
+    .drop-zone .dropped-text {
+      color: #1e3a8a;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+    .ordering-container {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin: 1.5rem 0;
+    }
+
+    .ordering-item {
+      background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+      padding: 1rem;
+      border-radius: 12px;
+      border: 3px solid transparent;
+      cursor: move;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 1.05rem;
+      color: #1e3a8a;
+      font-weight: 500;
+    }
+
+    .ordering-item:hover {
+      background: linear-gradient(135deg, #bfdbfe 0%, #93c5fd 100%);
+      transform: translateX(-3px);
+    }
+
+    .ordering-item.dragging {
+      opacity: 0.5;
+    }
+
+    .order-number {
+      background: white;
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: #3b82f6;
+      flex-shrink: 0;
+      font-size: 0.9rem;
+    }
+
+    .navigation {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-top: 2rem;
+      padding-top: 1.2rem;
+      border-top: 2px solid #e0f2fe;
+      gap: 1rem;
+    }
+
+    .nav-button {
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .nav-button:hover:not(:disabled) {
+      background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+    }
+
+    .nav-button:disabled {
+      background: #cbd5e1;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .progress {
+      color: #475569;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .final-slide {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+    }
+
+    .final-slide h1 {
+      font-size: 1.8rem;
+      color: #10b981;
+      margin-bottom: 0.8rem;
+      line-height: 1.4;
+    }
+
+    .final-slide h2 {
+      font-size: 1.3rem;
+      color: #3b82f6;
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+
+    .score-display {
+      background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+      padding: 1.5rem;
+      border-radius: 14px;
+      margin: 1.5rem 0;
+      font-size: 1.3rem;
+      color: #1e3a8a;
+      font-weight: bold;
+    }
+
+    .feedback-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      animation: fadeIn 0.3s ease;
+      padding: 1rem;
+    }
+
+    .feedback-overlay.show {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .feedback-box {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+      animation: scaleIn 0.3s ease;
+      position: relative;
+    }
+
+    @keyframes scaleIn {
+      from {
+        transform: scale(0.8);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .feedback-box.correct {
+      border: 4px solid #10b981;
+    }
+
+    .feedback-box.incorrect {
+      border: 4px solid #ef4444;
+    }
+
+    .feedback-icon {
+      font-size: 4rem;
+      margin-bottom: 0.8rem;
+      animation: bounce 0.5s ease;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .feedback-message {
+      font-size: 1.3rem;
+      color: #1e3a8a;
+      font-weight: bold;
+      margin-bottom: 0.8rem;
+      line-height: 1.5;
+    }
+
+    .feedback-score {
+      font-size: 1.1rem;
+      color: #10b981;
+      font-weight: bold;
+      margin-top: 0.8rem;
+    }
+
+    .celebration {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .confetti {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: #3b82f6;
+      animation: confetti-fall 3s linear;
+    }
+
+    @keyframes confetti-fall {
+      0% {
+        top: -10%;
+        opacity: 1;
+        transform: rotate(0deg);
+      }
+      100% {
+        top: 110%;
+        opacity: 0;
+        transform: rotate(720deg);
+      }
+    }
+
+    .water-splash {
+      position: absolute;
+      font-size: 1.5rem;
+      animation: splash 2s ease-out;
+    }
+
+    @keyframes splash {
+      0% {
+        top: 50%;
+        left: 50%;
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0);
+      }
+      50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.5);
+      }
+      100% {
+        top: -10%;
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.5);
+      }
+    }
+
+    .sad-cloud {
+      position: absolute;
+      top: 20%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 3rem;
+      animation: sad-float 2s ease-in-out;
+    }
+
+    @keyframes sad-float {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-10px); }
+    }
+
+    .dolphin-ocean {
+      width: 150px;
+      height: 150px;
+      margin: 1.5rem auto;
+    }
+
+    @media (min-width: 769px) {
+      .quiz-container {
+        padding: 2rem 1.5rem;
+      }
+
+      .slide {
+        padding: 3rem 2.5rem;
+      }
+
+      .title-slide h1 {
+        font-size: 2.5rem;
+      }
+
+      .title-slide h2 {
+        font-size: 1.5rem;
+      }
+
+      .water-drop-icon {
+        width: 120px;
+        height: 120px;
+      }
+
+      .emoji-row {
+        font-size: 3rem;
+        gap: 1.5rem;
+      }
+
+      .icon-row {
+        font-size: 4rem;
+        gap: 2rem;
+      }
+
+      .instructions-text {
+        font-size: 1.8rem;
+        padding: 2rem;
+      }
+
+      .question-text {
+        font-size: 1.5rem;
+      }
+
+      .option {
+        font-size: 1.2rem;
+        padding: 1.2rem 1.5rem;
+      }
+
+      .ordering-item {
+        font-size: 1.2rem;
+        padding: 1.2rem;
+      }
+
+      .order-number {
+        width: 40px;
+        height: 40px;
+      }
+
+      .final-slide h1 {
+        font-size: 2.5rem;
+      }
+
+      .final-slide h2 {
+        font-size: 1.8rem;
+      }
+
+      .dolphin-ocean {
+        width: 200px;
+        height: 200px;
+      }
+
+      .clouds {
+        display: block;
+      }
+
+      .waves {
+        display: block;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .option,
+      .ordering-item,
+      .nav-button,
+      .drag-item {
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="water-drops">
+   <div class="drop"></div>
+   <div class="drop"></div>
+   <div class="drop"></div>
+   <div class="drop"></div>
+   <div class="drop"></div>
+  </div>
+  <div class="clouds">
+   <div class="cloud"></div>
+   <div class="cloud"></div>
+  </div>
+  <div class="waves">
+   <div class="wave"></div>
+   <div class="wave"></div>
+  </div>
+  <div class="feedback-overlay" id="feedback-overlay">
+   <div class="feedback-box" id="feedback-box">
+    <div class="celebration" id="celebration"></div>
+    <div class="feedback-icon" id="feedback-icon"></div>
+    <div class="feedback-message" id="feedback-message"></div>
+    <div class="feedback-score" id="feedback-score"></div>
+   </div>
+  </div>
+  <div class="quiz-container"><!-- Slide 1: Student Name Input -->
+   <div class="slide active title-slide">
+    <div class="water-drop-icon">
+     <svg viewbox="0 0 100 120" xmlns="http://www.w3.org/2000/svg"><path d="M50,10 Q70,40 70,70 Q70,95 50,95 Q30,95 30,70 Q30,40 50,10 Z" fill="#3b82f6" opacity="0.8" /> <ellipse cx="42" cy="55" rx="8" ry="12" fill="rgba(255,255,255,0.4)" />
+     </svg>
+    </div>
+    <h1 id="main-title">آزمون علوم سوم – فصل آب</h1>
+    <h2 id="subtitle">صرفه‌جویی در آب و منابع آب</h2>
+    <div class="emoji-row"><span>🌊</span> <span>💧</span> <span>🌞</span> <span>🌳</span>
+    </div>
+    <div style="margin-top: 2rem;"><label for="student-name-input" style="display: block; font-size: 1.2rem; color: #1e3a8a; margin-bottom: 0.8rem; font-weight: bold;">نام و نام خانوادگی خود را وارد کنید: 📝</label> <input type="text" id="student-name-input" placeholder="مثال: علی احمدی" style="width: 100%; max-width: 400px; padding: 0.8rem; font-size: 1.1rem; border: 3px solid #3b82f6; border-radius: 10px; text-align: center; font-family: inherit; display: block; margin: 0 auto;">
+    </div>
+    <div class="teacher-info">
+     <div>
+      <strong>🧑‍🏫 تهیه و تنظیم:</strong>
+     </div>
+     <div id="teacher-name">
+      خانم زینب محمودی‌فر
+     </div>
+     <div style="margin-top: 1rem;">
+      <strong>🏫 مدرسه:</strong>
+     </div>
+     <div id="school-name">
+      بیست فروردین (دخترانه)
+     </div>
+    </div>
+   </div><!-- Slide 2: Welcome with Name -->
+   <div class="slide title-slide">
+    <div class="water-drop-icon">
+     <svg viewbox="0 0 100 120" xmlns="http://www.w3.org/2000/svg"><path d="M50,10 Q70,40 70,70 Q70,95 50,95 Q30,95 30,70 Q30,40 50,10 Z" fill="#3b82f6" opacity="0.8" /> <ellipse cx="42" cy="55" rx="8" ry="12" fill="rgba(255,255,255,0.4)" />
+     </svg>
+    </div>
+    <h1>سلام <span id="student-name-display">دانش‌آموز عزیز</span>! 👋</h1>
+    <h2>آماده‌ای که آزمون را شروع کنی؟</h2>
+    <div class="emoji-row"><span>💪</span> <span>📚</span> <span>✨</span>
+    </div>
+   </div><!-- Slide 3: Instructions -->
+   <div class="slide instructions-slide">
+    <div class="icon-row"><span>💧</span> <span>🚰</span> <span>🌞</span>
+    </div>
+    <div class="instructions-text" id="instructions-text">
+     جواب درست رو انتخاب کن و به طبیعت کمک کن!
+    </div>
+   </div><!-- Slide 4: Q1 -->
+   <div class="slide"><span class="question-number">سوال ۱</span>
+    <div class="question-text">
+     کدام یک از موارد زیر یک روش صرفه‌جویی در مصرف آب است؟
+    </div>
+    <div class="options" data-answer="0">
+     <div class="option" data-index="0">
+      استفاده از سطل برای شستن ماشین 🪣
+     </div>
+     <div class="option" data-index="1">
+      باز گذاشتن شیر آب هنگام مسواک زدن
+     </div>
+     <div class="option" data-index="2">
+      دوش گرفتن طولانی
+     </div>
+     <div class="option" data-index="3">
+      آب دادن به گیاهان در ظهر
+     </div>
+    </div>
+   </div><!-- Slide 5: Q2 -->
+   <div class="slide"><span class="question-number">سوال ۲</span>
+    <div class="question-text">
+     آب رودخانه‌ها و دریاچه‌ها چه نوع آبی است؟
+    </div>
+    <div class="options" data-answer="1">
+     <div class="option" data-index="0">
+      آب شور 🌊
+     </div>
+     <div class="option" data-index="1">
+      آب شیرین 💧
+     </div>
+     <div class="option" data-index="2">
+      آب گازدار
+     </div>
+     <div class="option" data-index="3">
+      آب معدنی
+     </div>
+    </div>
+   </div><!-- Slide 6: Q3 -->
+   <div class="slide"><span class="question-number">سوال ۳</span>
+    <div class="question-text">
+     چرا نباید شیر آب را هنگام مسواک زدن باز بگذاریم؟
+    </div>
+    <div class="options" data-answer="2">
+     <div class="option" data-index="0">
+      چون آب گرم می‌شود
+     </div>
+     <div class="option" data-index="1">
+      چون خمیردندان از بین می‌رود
+     </div>
+     <div class="option" data-index="2">
+      چون آب زیادی هدر می‌رود 💧
+     </div>
+     <div class="option" data-index="3">
+      چون دستمان خیس می‌شود
+     </div>
+    </div>
+   </div><!-- Slide 7: Q4 -->
+   <div class="slide"><span class="question-number">سوال ۴</span>
+    <div class="question-text">
+     بیشترین آب روی زمین کجا وجود دارد؟
+    </div>
+    <div class="options" data-answer="0">
+     <div class="option" data-index="0">
+      در اقیانوس‌ها 🌊
+     </div>
+     <div class="option" data-index="1">
+      در رودخانه‌ها
+     </div>
+     <div class="option" data-index="2">
+      در چاه‌ها
+     </div>
+     <div class="option" data-index="3">
+      در ابرها ☁️
+     </div>
+    </div>
+   </div><!-- Slide 8: Q5 -->
+   <div class="slide"><span class="question-number">سوال ۵</span>
+    <div class="question-text">
+     وقتی آب گرم می‌شود، تبدیل به چه چیزی می‌شود؟
+    </div>
+    <div class="options" data-answer="1">
+     <div class="option" data-index="0">
+      یخ ❄️
+     </div>
+     <div class="option" data-index="1">
+      بخار ☁️
+     </div>
+     <div class="option" data-index="2">
+      باران 🌧️
+     </div>
+     <div class="option" data-index="3">
+      برف
+     </div>
+    </div>
+   </div><!-- Slide 9: Q6 -->
+   <div class="slide"><span class="question-number">سوال ۶</span>
+    <div class="question-text">
+     بهترین زمان برای آب دادن به گیاهان چه موقع است؟
+    </div>
+    <div class="options" data-answer="3">
+     <div class="option" data-index="0">
+      ظهر وقتی آفتاب تند است ☀️
+     </div>
+     <div class="option" data-index="1">
+      هر وقت که دلمان بخواهد
+     </div>
+     <div class="option" data-index="2">
+      وقتی باران می‌بارد 🌧️
+     </div>
+     <div class="option" data-index="3">
+      صبح زود یا عصر 🌅
+     </div>
+    </div>
+   </div><!-- Slide 10: Q7 -->
+   <div class="slide"><span class="question-number">سوال ۷</span>
+    <div class="question-text">
+     آب اقیانوس‌ها چه نوع آبی است؟ 🌊
+    </div>
+    <div class="options" data-answer="1">
+     <div class="option" data-index="0">
+      الف) شیرین 💧
+     </div>
+     <div class="option" data-index="1">
+      ب) شور 🌊
+     </div>
+     <div class="option" data-index="2">
+      د) تصفیه شده 💦
+     </div>
+    </div>
+   </div><!-- Slide 11: Q8 Drag & Drop -->
+   <div class="slide"><span class="question-number">سوال ۸</span>
+    <div class="question-text">
+     پاسخ درست را بکش و در جای خالی بگذار: 👇
+    </div>
+    <div class="drag-drop-container">
+     <div class="drag-options" id="drag-options">
+      <div class="drag-item" draggable="true" data-value="شیرین">
+       شیرین 💧
+      </div>
+      <div class="drag-item" draggable="true" data-value="شور">
+       شور 🌊
+      </div>
+     </div>
+     <div class="drop-sentence">
+      آب اقیانوس‌ها <span class="drop-zone" id="drop-zone" data-answer="شور"> <span class="placeholder">___________</span> </span> است.
+     </div>
+    </div>
+   </div><!-- Slide 12: Q9 -->
+   <div class="slide"><span class="question-number">سوال ۹</span>
+    <div class="question-text">
+     "صرفه‌جویی" به چه معناست؟
+    </div>
+    <div class="options" data-answer="1">
+     <div class="option" data-index="0">
+      استفاده زیاد از آب
+     </div>
+     <div class="option" data-index="1">
+      استفاده کم از آب 🚰
+     </div>
+     <div class="option" data-index="2">
+      آب دادن به گیاهان
+     </div>
+     <div class="option" data-index="3">
+      نوشیدن آب زیاد
+     </div>
+    </div>
+   </div><!-- Slide 13: Q10 Ordering -->
+   <div class="slide"><span class="question-number">سوال ۱۰</span>
+    <div class="question-text">
+     مراحل زیر را به ترتیب درست مرتب کنید: (بگیر و جابجا کن)
+    </div>
+    <div class="ordering-container" id="ordering-list">
+     <div class="ordering-item" draggable="true" data-order="2">
+      <div class="order-number">
+       ●
+      </div>
+      <div>
+       آب به بخار تبدیل می‌شود ☁️
+      </div>
+     </div>
+     <div class="ordering-item" draggable="true" data-order="3">
+      <div class="order-number">
+       ●
+      </div>
+      <div>
+       ابرها تشکیل می‌شوند ☁️☁️
+      </div>
+     </div>
+     <div class="ordering-item" draggable="true" data-order="1">
+      <div class="order-number">
+       ●
+      </div>
+      <div>
+       آفتاب آب را گرم می‌کند ☀️
+      </div>
+     </div>
+    </div>
+   </div><!-- Slide 14: Final Results -->
+   <div class="slide final-slide">
+    <div class="dolphin-ocean">
+     <svg viewbox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><ellipse cx="100" cy="150" rx="90" ry="40" fill="#3b82f6" opacity="0.3" /> <path d="M80,120 Q60,110 55,100 Q50,90 55,85 L60,90 Q55,95 60,105 Q65,115 85,120 Z" fill="#60a5fa" /> <ellipse cx="100" cy="110" rx="50" ry="30" fill="#3b82f6" /> <path d="M130,100 Q145,95 150,100 Q155,105 150,110 Q145,115 135,112 Z" fill="#3b82f6" /> <circle cx="115" cy="105" r="4" fill="white" /> <circle cx="117" cy="104" r="2" fill="#1e3a8a" /> <path d="M95,115 Q100,118 105,115" stroke="#1e3a8a" stroke-width="2" fill="none" />
+     </svg>
+    </div>
+    <h1 id="congratulations-text">🎉 آفرین! تو یک نجات‌دهنده آب هستی! 🎉</h1>
+    <div class="score-display" id="score-display">
+     نمره شما: <span id="final-score">0</span> از ۱۰
+    </div>
+    <h2 id="personalized-feedback" style="margin-top: 1.5rem; color: #1e3a8a;"></h2>
+    <h2 id="final-message">هر قطره مهمه 💧</h2><button class="nav-button" onclick="restartQuiz()" style="margin-top: 2rem; font-size: 1.1rem; padding: 1rem 2rem;">🔄 شروع مجدد آزمون</button>
+   </div><!-- Navigation -->
+   <div class="navigation">
+    <div class="progress"><span id="current-slide">1</span> / <span id="total-slides">14</span>
+    </div><button class="nav-button" id="next-btn" onclick="nextSlide()">بعدی →</button>
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+      main_title: 'آزمون علوم سوم – فصل آب',
+      subtitle: 'صرفه‌جویی در آب و منابع آب',
+      teacher_name: 'خانم زینب محمودی‌فر',
+      school_name: 'بیست فروردین (دخترانه)',
+      instructions_text: 'جواب درست رو انتخاب کن و به طبیعت کمک کن!',
+      congratulations_text: '🎉 آفرین! تو یک نجات‌دهنده آب هستی! 🎉',
+      final_message: 'هر قطره مهمه 💧',
+      primary_color: '#3b82f6',
+      secondary_color: '#dbeafe',
+      text_color: '#1e3a8a',
+      button_color: '#2563eb',
+      success_color: '#10b981',
+      font_family: 'Vazirmatn',
+      font_size: 16
+    };
+
+    let currentSlide = 0;
+    let score = 0;
+    let answers = {};
+    let studentName = '';
+
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+
+    const studentNameInput = document.getElementById('student-name-input');
+    if (studentNameInput) {
+      studentNameInput.addEventListener('input', function() {
+        studentName = this.value.trim();
+      });
+    }
+
+    async function onConfigChange(config) {
+      const customFont = config.font_family || defaultConfig.font_family;
+      const baseFontStack = 'Tahoma, sans-serif';
+      const baseSize = config.font_size || defaultConfig.font_size;
+
+      document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+      document.body.style.fontSize = `${baseSize}px`;
+
+      const primaryColor = config.primary_color || defaultConfig.primary_color;
+      const secondaryColor = config.secondary_color || defaultConfig.secondary_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const buttonColor = config.button_color || defaultConfig.button_color;
+
+      document.body.style.background = `linear-gradient(135deg, ${primaryColor} 0%, ${secondaryColor} 100%)`;
+
+      const questionTexts = document.querySelectorAll('.question-text, .title-slide h1, .instructions-text');
+      questionTexts.forEach(el => {
+        el.style.color = textColor;
+      });
+
+      const navButtons = document.querySelectorAll('.nav-button');
+      navButtons.forEach(btn => {
+        if (!btn.disabled) {
+          btn.style.background = `linear-gradient(135deg, ${buttonColor} 0%, ${primaryColor} 100%)`;
+        }
+      });
+
+      document.getElementById('main-title').textContent = config.main_title || defaultConfig.main_title;
+      document.getElementById('subtitle').textContent = config.subtitle || defaultConfig.subtitle;
+      document.getElementById('teacher-name').textContent = config.teacher_name || defaultConfig.teacher_name;
+      document.getElementById('school-name').textContent = config.school_name || defaultConfig.school_name;
+      document.getElementById('instructions-text').textContent = config.instructions_text || defaultConfig.instructions_text;
+      document.getElementById('congratulations-text').textContent = config.congratulations_text || defaultConfig.congratulations_text;
+      document.getElementById('final-message').textContent = config.final_message || defaultConfig.final_message;
+    }
+
+    function updateProgress() {
+      document.getElementById('current-slide').textContent = currentSlide + 1;
+      document.getElementById('total-slides').textContent = totalSlides;
+
+      const nextBtn = document.getElementById('next-btn');
+
+      // Hide next button on last slide
+      if (currentSlide === totalSlides - 1) {
+        nextBtn.style.display = 'none';
+        updateFinalScore();
+        return;
+      } else {
+        nextBtn.style.display = 'block';
+      }
+
+      // Slides 0, 1, 2 are intro slides - always enable next button
+      if (currentSlide <= 2) {
+        nextBtn.disabled = false;
+        return;
+      }
+
+      // For question slides (3-12), check if answered
+      if (currentSlide === 10) {
+        // Drag & drop question
+        nextBtn.disabled = !dragDropAttempted;
+      } else if (currentSlide === 12) {
+        // Ordering question
+        nextBtn.disabled = !orderingCompleted;
+      } else {
+        // Multiple choice questions
+        const questionIndex = currentSlide <= 9 ? currentSlide - 3 : currentSlide - 4;
+        nextBtn.disabled = answers[questionIndex] === undefined;
+      }
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides - 1) {
+        if (currentSlide === 0) {
+          const displayName = studentName || 'دانش‌آموز عزیز';
+          const studentNameDisplay = document.getElementById('student-name-display');
+          if (studentNameDisplay) {
+            studentNameDisplay.textContent = displayName;
+          }
+        }
+        
+        slides[currentSlide].classList.remove('active');
+        currentSlide++;
+        slides[currentSlide].classList.add('active');
+        updateProgress();
+      }
+    }
+
+    function restartQuiz() {
+      currentSlide = 0;
+      score = 0;
+      answers = {};
+      studentName = '';
+      dragDropAttempted = false;
+      orderingCompleted = false;
+      orderingAttempts = 0;
+
+      slides.forEach(slide => slide.classList.remove('active'));
+      slides[0].classList.add('active');
+
+      document.querySelectorAll('.option').forEach(opt => {
+        opt.classList.remove('selected', 'correct', 'incorrect');
+      });
+
+      const dropZone = document.getElementById('drop-zone');
+      if (dropZone) {
+        dropZone.innerHTML = '<span class="placeholder">___________</span>';
+        dropZone.classList.remove('filled', 'incorrect');
+      }
+
+      const dragOptions = document.getElementById('drag-options');
+      if (dragOptions) {
+        dragOptions.querySelectorAll('.drag-item').forEach(item => {
+          item.classList.remove('used');
+        });
+      }
+
+      const orderingList = document.getElementById('ordering-list');
+      if (orderingList) {
+        const items = Array.from(orderingList.querySelectorAll('.ordering-item'));
+        items.sort(() => Math.random() - 0.5);
+        items.forEach(item => {
+          item.style.background = 'linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%)';
+          item.draggable = true;
+          orderingList.appendChild(item);
+        });
+      }
+
+      const studentNameInput = document.getElementById('student-name-input');
+      if (studentNameInput) {
+        studentNameInput.value = '';
+      }
+
+      updateProgress();
+    }
+
+    document.querySelectorAll('.options').forEach((optionsContainer, questionIndex) => {
+      const correctAnswer = parseInt(optionsContainer.dataset.answer);
+      
+      optionsContainer.querySelectorAll('.option').forEach(option => {
+        option.addEventListener('click', function() {
+          if (this.classList.contains('correct') || this.classList.contains('incorrect')) {
+            return;
+          }
+
+          optionsContainer.querySelectorAll('.option').forEach(opt => {
+            opt.classList.remove('selected');
+          });
+
+          this.classList.add('selected');
+          
+          const selectedIndex = parseInt(this.dataset.index);
+          
+          setTimeout(() => {
+            if (selectedIndex === correctAnswer) {
+              this.classList.remove('selected');
+              this.classList.add('correct');
+              if (!answers[questionIndex]) {
+                score++;
+                answers[questionIndex] = true;
+              }
+              updateProgress();
+              showFeedback(true, 'آفرین! درست جواب دادی! 🎉', null);
+            } else {
+              this.classList.remove('selected');
+              this.classList.add('incorrect');
+              optionsContainer.querySelector(`[data-index="${correctAnswer}"]`).classList.add('correct');
+              answers[questionIndex] = false;
+              updateProgress();
+              showFeedback(false, 'دقت کن! چرا عجله کردی؟ 🤔', null);
+            }
+          }, 400);
+        });
+      });
+    });
+
+    const dragOptions = document.getElementById('drag-options');
+    const dropZone = document.getElementById('drop-zone');
+    let draggedItem = null;
+    let dragDropAttempted = false;
+
+    if (dragOptions && dropZone) {
+      const correctAnswer = dropZone.dataset.answer;
+
+      dragOptions.querySelectorAll('.drag-item').forEach(item => {
+        item.addEventListener('dragstart', function(e) {
+          if (dragDropAttempted) return;
+          draggedItem = this;
+          this.classList.add('dragging');
+          e.dataTransfer.effectAllowed = 'move';
+          e.dataTransfer.setData('text/html', this.innerHTML);
+        });
+
+        item.addEventListener('dragend', function() {
+          this.classList.remove('dragging');
+        });
+
+        let touchStartX, touchStartY;
+        item.addEventListener('touchstart', function(e) {
+          if (dragDropAttempted) return;
+          draggedItem = this;
+          const touch = e.touches[0];
+          touchStartX = touch.clientX;
+          touchStartY = touch.clientY;
+          this.classList.add('dragging');
+        });
+
+        item.addEventListener('touchmove', function(e) {
+          if (dragDropAttempted) return;
+          e.preventDefault();
+        });
+
+        item.addEventListener('touchend', function(e) {
+          if (dragDropAttempted) return;
+          this.classList.remove('dragging');
+          const touch = e.changedTouches[0];
+          const dropElement = document.elementFromPoint(touch.clientX, touch.clientY);
+          
+          if (dropElement && (dropElement.id === 'drop-zone' || dropElement.closest('#drop-zone'))) {
+            handleDrop(this.dataset.value);
+          }
+          draggedItem = null;
+        });
+      });
+
+      dropZone.addEventListener('dragover', function(e) {
+        if (dragDropAttempted) return;
+        e.preventDefault();
+        e.dataTransfer.dropEffect = 'move';
+        this.classList.add('drag-over');
+      });
+
+      dropZone.addEventListener('dragleave', function() {
+        this.classList.remove('drag-over');
+      });
+
+      dropZone.addEventListener('drop', function(e) {
+        if (dragDropAttempted) return;
+        e.preventDefault();
+        this.classList.remove('drag-over');
+        
+        if (draggedItem) {
+          handleDrop(draggedItem.dataset.value);
+        }
+      });
+
+      function handleDrop(value) {
+        if (dragDropAttempted) return;
+        dragDropAttempted = true;
+
+        const placeholder = dropZone.querySelector('.placeholder');
+        if (placeholder) {
+          placeholder.remove();
+        }
+
+        const droppedText = document.createElement('span');
+        droppedText.className = 'dropped-text';
+        droppedText.textContent = value;
+        dropZone.appendChild(droppedText);
+
+        const draggedElement = dragOptions.querySelector(`[data-value="${value}"]`);
+        if (draggedElement) {
+          draggedElement.classList.add('used');
+        }
+
+        if (value === correctAnswer) {
+          dropZone.classList.add('filled');
+          if (!answers['dragdrop']) {
+            score++;
+            answers['dragdrop'] = true;
+          }
+          updateProgress();
+          showFeedback(true, 'عالی! درست کشیدی و گذاشتی! 🌊', null);
+        } else {
+          dropZone.classList.add('incorrect');
+          answers['dragdrop'] = false;
+          
+          setTimeout(() => {
+            droppedText.remove();
+            const correctText = document.createElement('span');
+            correctText.className = 'dropped-text';
+            correctText.textContent = correctAnswer;
+            dropZone.appendChild(correctText);
+            dropZone.classList.remove('incorrect');
+            dropZone.classList.add('filled');
+            updateProgress();
+            showFeedback(false, 'دقت کن! چرا عجله کردی؟ 🤔', null);
+          }, 1500);
+        }
+      }
+    }
+
+    const orderingList = document.getElementById('ordering-list');
+    let draggedElement = null;
+    let orderingCompleted = false;
+    let orderingAttempts = 0;
+
+    if (orderingList) {
+      orderingList.querySelectorAll('.ordering-item').forEach(item => {
+        item.addEventListener('dragstart', function() {
+          if (orderingCompleted) return;
+          draggedElement = this;
+          setTimeout(() => this.classList.add('dragging'), 0);
+        });
+
+        item.addEventListener('dragend', function() {
+          if (orderingCompleted) return;
+          this.classList.remove('dragging');
+          orderingAttempts++;
+          setTimeout(() => checkOrder(), 100);
+        });
+
+        item.addEventListener('dragover', function(e) {
+          if (orderingCompleted) return;
+          e.preventDefault();
+        });
+
+        item.addEventListener('drop', function(e) {
+          if (orderingCompleted) return;
+          e.preventDefault();
+          if (draggedElement !== this) {
+            const allItems = [...orderingList.querySelectorAll('.ordering-item')];
+            const draggedIndex = allItems.indexOf(draggedElement);
+            const targetIndex = allItems.indexOf(this);
+
+            if (draggedIndex < targetIndex) {
+              this.parentNode.insertBefore(draggedElement, this.nextSibling);
+            } else {
+              this.parentNode.insertBefore(draggedElement, this);
+            }
+          }
+        });
+
+        let touchStartY = 0;
+        let touchItem = null;
+
+        item.addEventListener('touchstart', function(e) {
+          if (orderingCompleted) return;
+          touchStartY = e.touches[0].clientY;
+          touchItem = this;
+          this.classList.add('dragging');
+        });
+
+        item.addEventListener('touchmove', function(e) {
+          if (orderingCompleted) return;
+          e.preventDefault();
+        });
+
+        item.addEventListener('touchend', function(e) {
+          if (orderingCompleted) return;
+          this.classList.remove('dragging');
+          const touchEndY = e.changedTouches[0].clientY;
+          const allItems = [...orderingList.querySelectorAll('.ordering-item')];
+          const currentIndex = allItems.indexOf(this);
+          
+          if (touchEndY < touchStartY - 50 && currentIndex > 0) {
+            orderingList.insertBefore(this, allItems[currentIndex - 1]);
+          } else if (touchEndY > touchStartY + 50 && currentIndex < allItems.length - 1) {
+            orderingList.insertBefore(this, allItems[currentIndex + 1].nextSibling);
+          }
+          
+          orderingAttempts++;
+          setTimeout(() => checkOrder(), 100);
+        });
+      });
+
+      function checkOrder() {
+        if (orderingCompleted) return;
+        
+        const items = orderingList.querySelectorAll('.ordering-item');
+        let isCorrect = true;
+        
+        items.forEach((item, index) => {
+          if (parseInt(item.dataset.order) !== index + 1) {
+            isCorrect = false;
+          }
+        });
+
+        if (isCorrect) {
+          orderingCompleted = true;
+          items.forEach(item => {
+            item.style.background = 'linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%)';
+            item.draggable = false;
+          });
+          score++;
+          answers['ordering'] = true;
+          updateProgress();
+          showFeedback(true, 'درسته! ترتیب رو کامل درست گذاشتی! ☀️💧☁️', null);
+        } else if (orderingAttempts >= 5) {
+          orderingCompleted = true;
+          items.forEach((item, index) => {
+            item.style.background = 'linear-gradient(135deg, #fee2e2 0%, #fecaca 100%)';
+            item.draggable = false;
+          });
+          answers['ordering'] = false;
+          updateProgress();
+          showFeedback(false, 'دقت کن! چرا عجله کردی؟ 🤔', null);
+        }
+      }
+    }
+
+    function updateFinalScore() {
+      document.getElementById('final-score').textContent = score;
+      
+      const displayName = studentName || 'عزیز';
+      const feedbackEl = document.getElementById('personalized-feedback');
+      
+      if (feedbackEl) {
+        let feedback = '';
+        if (score === 10) {
+          feedback = `${displayName} عالی! تو واقعاً عالی جواب دادی! همه سوال‌ها رو درست جواب دادی! 🌟`;
+        } else if (score >= 8) {
+          feedback = `${displayName} خیلی خوب! عالی جواب دادی! کارت فوق‌العاده بود! 👏`;
+        } else if (score >= 6) {
+          feedback = `${displayName} جان، خوب بود! با تمرین بیشتر می‌تونی بهتر بشی! 💪`;
+        } else if (score >= 4) {
+          feedback = `${displayName} عزیز، خوب تلاش کردی! یه بار دیگه تمرین کن، حتماً بهتر میشه! 📚`;
+        } else {
+          feedback = `${displayName} جان، نگران نباش! همه چیز با تمرین یاد گرفته میشه. یه بار دیگه سعی کن! 🌟`;
+        }
+        feedbackEl.textContent = feedback;
+      }
+    }
+
+    function showFeedback(isCorrect, message, onClose) {
+      const overlay = document.getElementById('feedback-overlay');
+      const box = document.getElementById('feedback-box');
+      const icon = document.getElementById('feedback-icon');
+      const messageEl = document.getElementById('feedback-message');
+      const scoreEl = document.getElementById('feedback-score');
+      const celebration = document.getElementById('celebration');
+
+      celebration.innerHTML = '';
+      
+      if (isCorrect) {
+        box.className = 'feedback-box correct';
+        icon.textContent = '🎉';
+        messageEl.textContent = message;
+        scoreEl.textContent = `امتیاز شما: ${score * 10} 💧`;
+        scoreEl.style.display = 'block';
+
+        for (let i = 0; i < 12; i++) {
+          const drop = document.createElement('div');
+          drop.className = 'water-splash';
+          drop.textContent = '💧';
+          drop.style.left = `${Math.random() * 100}%`;
+          drop.style.animationDelay = `${Math.random() * 0.5}s`;
+          celebration.appendChild(drop);
+        }
+
+        for (let i = 0; i < 25; i++) {
+          const confetti = document.createElement('div');
+          confetti.className = 'confetti';
+          confetti.style.left = `${Math.random() * 100}%`;
+          confetti.style.background = ['#3b82f6', '#10b981', '#f59e0b', '#ec4899'][Math.floor(Math.random() * 4)];
+          confetti.style.animationDelay = `${Math.random() * 0.5}s`;
+          celebration.appendChild(confetti);
+        }
+
+        setTimeout(() => {
+          overlay.classList.remove('show');
+        }, 2500);
+      } else {
+        box.className = 'feedback-box incorrect';
+        icon.textContent = '🌧️';
+        messageEl.textContent = message;
+        scoreEl.style.display = 'none';
+
+        const cloud = document.createElement('div');
+        cloud.className = 'sad-cloud';
+        cloud.textContent = '☁️';
+        celebration.appendChild(cloud);
+
+        setTimeout(() => {
+          overlay.classList.remove('show');
+        }, 2000);
+      }
+
+      overlay.classList.add('show');
+    }
+
+    updateProgress();
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.primary_color || defaultConfig.primary_color,
+              set: (value) => {
+                config.primary_color = value;
+                window.elementSdk.setConfig({ primary_color: value });
+              }
+            },
+            {
+              get: () => config.secondary_color || defaultConfig.secondary_color,
+              set: (value) => {
+                config.secondary_color = value;
+                window.elementSdk.setConfig({ secondary_color: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => config.button_color || defaultConfig.button_color,
+              set: (value) => {
+                config.button_color = value;
+                window.elementSdk.setConfig({ button_color: value });
+              }
+            },
+            {
+              get: () => config.success_color || defaultConfig.success_color,
+              set: (value) => {
+                config.success_color = value;
+                window.elementSdk.setConfig({ success_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => {
+              config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => {
+              config.font_size = value;
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['main_title', config.main_title || defaultConfig.main_title],
+          ['subtitle', config.subtitle || defaultConfig.subtitle],
+          ['teacher_name', config.teacher_name || defaultConfig.teacher_name],
+          ['school_name', config.school_name || defaultConfig.school_name],
+          ['instructions_text', config.instructions_text || defaultConfig.instructions_text],
+          ['congratulations_text', config.congratulations_text || defaultConfig.congratulations_text],
+          ['final_message', config.final_message || defaultConfig.final_message]
+        ])
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a9aae09f13cafa0',t:'MTc2NTAxMjUzOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
